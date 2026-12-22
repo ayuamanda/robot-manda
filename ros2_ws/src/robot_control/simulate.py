@@ -1,6 +1,6 @@
 from pid import PID
 
-pid = PID(kp=0.8, ki=1.5, kd=0.01)
+pid = PID(kp=0.8, ki=1.5, kd=0.01, output_limit=105.0)
 setpoint = 100.0
 speed = 0.0
 dt = 0.05

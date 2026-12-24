@@ -1,7 +1,7 @@
 import math
 
 import pytest
-from kinematics import forward, integrate_pose, inverse
+from kinematics import forward, integrate_pose, inverse, saturate
 
 WHEEL_BASE = 0.30
 
@@ -50,3 +50,10 @@ def test_inverse_putar_di_tempat():
 
     assert vl == pytest.approx(-0.15)
     assert vr == pytest.approx(0.15)
+
+
+def test_saturasi_menjaga_rasio():
+    vl, vr = saturate(0.5, 1.0, 0.8)
+
+    assert vr == pytest.approx(0.8)
+    assert vl / vr == pytest.approx(0.5)

@@ -37,6 +37,15 @@ def integrate_pose(
     return x, y, theta
 
 
+def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
+    """Konversi kecepatan linear dan angular robot menjadi kecepatan roda."""
+
+    v_left = v - w * wheel_base / 2.0
+    v_right = v + w * wheel_base / 2.0
+
+    return v_left, v_right
+
+
 def saturate(v_left: float, v_right: float, v_max: float) -> tuple[float, float]:
     """Skalakan kedua roda secara proporsional agar tidak melebihi v_max."""
     peak = max(abs(v_left), abs(v_right))

@@ -1,7 +1,7 @@
 import math
 
 import pytest
-from kinematics import forward, integrate_pose, inverse, saturate
+from kinematics import forward, integrate_pose, inverse, odometry_from_ticks, saturate
 
 WHEEL_BASE = 0.30
 
@@ -57,3 +57,17 @@ def test_saturasi_menjaga_rasio():
 
     assert vr == pytest.approx(0.8)
     assert vl / vr == pytest.approx(0.5)
+
+
+def test_odometri_maju_satu_putaran():
+    jarak, dtheta = odometry_from_ticks(360, 360, 360, 0.05, WHEEL_BASE)
+
+    assert jarak == pytest.approx(2 * math.pi * 0.05)
+    assert dtheta == pytest.approx(0.0)
+
+
+def test_odometri_putar_di_tempat():
+    jarak, dtheta = odometry_from_ticks(-360, 360, 360, 0.05, WHEEL_BASE)
+
+    assert jarak == pytest.approx(0.0)
+    assert dtheta == pytest.approx(4 * math.pi * 0.05 / WHEEL_BASE)

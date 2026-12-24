@@ -1,7 +1,6 @@
 """Kinematika robot differential drive."""
 
 import math
-import os
 
 
 def forward(

@@ -14,5 +14,7 @@ class PID:
         self.prev_error = error
         output = self.kp * error + self.ki * self.integral + self.kd * derivative
         if self.output_limit is not None:
+            if abs(output) > self.output_limit and error * output > 0:
+                self.integral -= error * dt
             output = max(-self.output_limit, min(self.output_limit, output))
         return output

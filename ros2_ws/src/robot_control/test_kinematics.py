@@ -1,10 +1,34 @@
+import math
 
 import pytest
-
-from kinematics import inverse
-
+from kinematics import forward, integrate_pose, inverse
 
 WHEEL_BASE = 0.30
+
+
+def test_maju_lurus():
+    v, w = forward(0.5, 0.5, WHEEL_BASE)
+
+    assert v == pytest.approx(0.5)
+    assert w == pytest.approx(0.0)
+
+
+def test_putar_di_tempat():
+    v, w = forward(-0.15, 0.15, WHEEL_BASE)
+
+    assert v == pytest.approx(0.0)
+    assert w == pytest.approx(1.0)
+
+
+def test_integrasi_seperempat_lingkaran():
+    x = y = theta = 0.0
+
+    for _ in range(1000):
+        x, y, theta = integrate_pose(
+            x, y, theta, 0.0, math.pi / 2, 0.001
+        )
+
+    assert theta == pytest.approx(math.pi / 2, abs=1e-6)
 
 
 def test_inverse_maju_lurus():

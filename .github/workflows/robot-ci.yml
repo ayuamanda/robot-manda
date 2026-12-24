@@ -1,4 +1,4 @@
-name: robot-ci
+name: CI
 
 on:
   pull_request:
@@ -7,8 +7,16 @@ on:
     branches: [main]
 
 jobs:
-  unit-test:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v5
-      - run: python3 -m unittest discover -s ros2_ws/src/robot_control -v
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -v
